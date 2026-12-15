@@ -33,11 +33,18 @@
   }
   var forms = document.querySelectorAll('form[data-lead-form]');
   for (var i = 0; i < forms.length; i++) init(forms[i]);
-  /* "Let's talk" buttons elsewhere on the page jump to the form and put the cursor in it. */
+  /* "Let's talk" buttons elsewhere on the page scroll to the form, then put the cursor in it. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href="#book"]') : null;
-    if (!a) return;
-    var first = document.querySelector('#book form[data-lead-form] input:not([type="hidden"]):not([tabindex="-1"])');
-    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 600);
+    var form = document.querySelector('#book form[data-lead-form]');
+    if (!a || !form || form.hidden) return;
+    e.preventDefault();
+    var first = form.querySelector('input:not([type="hidden"]):not([tabindex="-1"])');
+    var done = false;
+    function focus() { if (done) return; done = true; if (first) first.focus({ preventScroll: true }); }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    if ('onscrollend' in window) window.addEventListener('scrollend', focus, { once: true });
+    setTimeout(focus, reduce ? 50 : 1800);
   });
 })();
