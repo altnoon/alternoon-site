@@ -33,18 +33,23 @@
   }
   var forms = document.querySelectorAll('form[data-lead-form]');
   for (var i = 0; i < forms.length; i++) init(forms[i]);
-  /* "Let's talk" buttons elsewhere on the page scroll to the form, then put the cursor in it. */
+  /* "Let's talk" buttons elsewhere on the page scroll to the form (the page's own smooth scroll). Once the scroll settles on the form, put the cursor in it. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href="#book"]') : null;
     var form = document.querySelector('#book form[data-lead-form]');
     if (!a || !form || form.hidden) return;
-    e.preventDefault();
     var first = form.querySelector('input:not([type="hidden"]):not([tabindex="-1"])');
-    var done = false;
-    function focus() { if (done) return; done = true; if (first) first.focus({ preventScroll: true }); }
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    if ('onscrollend' in window) window.addEventListener('scrollend', focus, { once: true });
-    setTimeout(focus, reduce ? 50 : 1800);
+    var timer = null, stop = Date.now() + 8000;
+    function settle() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var r = form.getBoundingClientRect();
+        var visible = r.top >= 0 && r.top < window.innerHeight * 0.8;
+        if (visible) { window.removeEventListener('scroll', settle); if (first) first.focus({ preventScroll: true }); }
+        else if (Date.now() > stop) window.removeEventListener('scroll', settle);
+      }, 250);
+    }
+    window.addEventListener('scroll', settle, { passive: true });
+    settle();
   });
 })();
