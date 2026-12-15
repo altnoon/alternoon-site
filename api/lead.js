@@ -24,6 +24,7 @@ module.exports = async (req, res) => {
   if (clean(b.website, 200) || Number(b.elapsed) < 2500) return res.status(200).json({ ok: true });
 
   const form = oneLine(b.form, 60) || 'Website';
+  const name = oneLine(b.name, 120);
   const email = oneLine(b.email, 200);
   const domain = oneLine(b.domain, 300);
   const message = clean(b.message, 5000);
@@ -32,13 +33,13 @@ module.exports = async (req, res) => {
     .map((k) => [k, oneLine(b[k], 120)]).filter((p) => p[1]);
 
   if (!EMAIL.test(email)) return res.status(422).json({ ok: false, error: 'invalid_email' });
-  if (!domain && !message) return res.status(422).json({ ok: false, error: 'empty' });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(503).json({ ok: false, error: 'not_configured' });
 
   const lines = [
     `Form: ${form}`,
+    name && `Name: ${name}`,
     `Email: ${email}`,
     domain && `Company domain: ${domain}`,
     '',
@@ -47,7 +48,7 @@ module.exports = async (req, res) => {
     '',
     page && `Page: ${page}`,
     ...utm.map((p) => `${p[0]}: ${p[1]}`),
-  ].filter((l) => l !== false && l !== undefined && l !== null);
+  ].filter((l) => typeof l === 'string');
 
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -56,7 +57,7 @@ module.exports = async (req, res) => {
       from: process.env.LEAD_FROM || 'alternoon web <web@alternoon.com>',
       to: [process.env.LEAD_TO || 'info@alternoon.com'],
       reply_to: email,
-      subject: `${form}: ${domain || email}`,
+      subject: `${form}: ${name || domain || email}`,
       text: lines.join('\n'),
     }),
   });
