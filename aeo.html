@@ -299,7 +299,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||r.status);});})
     .then(function(){
       f.style.display='none';show(ok,true);if(ok)ok.focus();
-      (window.dataLayer=window.dataLayer||[]).push({event:'aeo_audit_request'});
+      (window.dataLayer=window.dataLayer||[]).push({event:'lead_form_submit',form:'AEO audit request'});
     })
     .catch(function(){
       if(btn){btn.disabled=false;btn.value=label;}
