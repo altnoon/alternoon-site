@@ -64,8 +64,13 @@
     },
     {
       "source": "/test",
-      "destination": "/aeo",
+      "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/aeo",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
