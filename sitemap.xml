@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://www.alternoon.com/</loc><lastmod>2026-12-15</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es"/></url>
-  <url><loc>https://www.alternoon.com/es</loc><lastmod>2026-12-15</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es"/></url>
+  <url><loc>https://www.alternoon.com/</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es"/></url>
+  <url><loc>https://www.alternoon.com/es</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es"/></url>
+  <url><loc>https://www.alternoon.com/legal</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/legal"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es/aviso-legal"/></url>
+  <url><loc>https://www.alternoon.com/es/aviso-legal</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/legal"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es/aviso-legal"/></url>
+  <url><loc>https://www.alternoon.com/privacy</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/privacy"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es/privacidad"/></url>
+  <url><loc>https://www.alternoon.com/es/privacidad</loc><lastmod>2026-12-19</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.alternoon.com/privacy"/><xhtml:link rel="alternate" hreflang="es" href="https://www.alternoon.com/es/privacidad"/></url>
 </urlset>

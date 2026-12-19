@@ -25,6 +25,8 @@
         f.hidden = true;
         if (ok) { ok.hidden = false; ok.focus(); }
         (window.dataLayer = window.dataLayer || []).push({ event: 'lead_form_submit', form: f.getAttribute('data-lead-form') });
+        /* Cookieless count of leads (Vercel Web Analytics), independent of the Google Analytics consent choice. */
+        if (window.va) window.va('event', { name: 'Lead', data: { form: f.getAttribute('data-lead-form'), page: location.pathname } });
       }).catch(function () {
         if (btn) { btn.disabled = false; btn.innerHTML = label; }
         if (bad) { bad.hidden = false; bad.focus(); }
