@@ -9,18 +9,18 @@
 
   var T = es ? {
     label: 'Aviso de cookies',
-    text: '¿Podemos usar cookies de Google Analytics para ver cómo se usa la web?',
+    text: 'Lo testeamos todo, también esta web. Cookies de Google Analytics: ¿sí o no?',
     details: 'Detalles',
     more: 'Si aceptas, Google Analytics guarda las cookies _ga y _ga_DYW70P7540 (hasta 2 años) para contar visitas y ver qué páginas se leen. Google trata esos datos por encargo nuestro. Si rechazas, no se guarda ninguna cookie de medición. Puedes cambiar de opinión cuando quieras desde «Cookies», al pie de la página.',
-    no: 'Rechazar',
-    yes: 'Aceptar'
+    no: 'No',
+    yes: 'Sí'
   } : {
     label: 'Cookie notice',
-    text: 'May we use Google Analytics cookies to see how the site is used?',
+    text: 'We test everything, this site included. Google Analytics cookies: yes or no?',
     details: 'Details',
     more: 'If you accept, Google Analytics stores the cookies _ga and _ga_DYW70P7540 (for up to 2 years) to count visits and see which pages are read. Google processes that data on our behalf. If you decline, no measurement cookie is stored. You can change your mind at any time from "Cookies" in the footer.',
-    no: 'Decline',
-    yes: 'Accept'
+    no: 'No',
+    yes: 'Yes'
   };
 
   window.dataLayer = window.dataLayer || [];
