@@ -11,6 +11,8 @@
     label: 'Aviso de cookies',
     text: 'Lo testeamos todo, también esta web. Cookies de Google Analytics: ¿sí o no?',
     details: 'Detalles',
+    policy: 'Política de privacidad y cookies',
+    policyUrl: '/es/privacidad#cookies',
     more: 'Si aceptas, Google Analytics guarda las cookies _ga y _ga_DYW70P7540 (hasta 2 años) para contar visitas y ver qué páginas se leen. Google trata esos datos por encargo nuestro. Si rechazas, no se guarda ninguna cookie de medición. Puedes cambiar de opinión cuando quieras desde «Cookies», al pie de la página.',
     no: 'No',
     yes: 'Sí'
@@ -18,6 +20,8 @@
     label: 'Cookie notice',
     text: 'We test everything, this site included. Google Analytics cookies: yes or no?',
     details: 'Details',
+    policy: 'Privacy and cookies policy',
+    policyUrl: '/privacy#cookies',
     more: 'If you accept, Google Analytics stores the cookies _ga and _ga_DYW70P7540 (for up to 2 years) to count visits and see which pages are read. Google processes that data on our behalf. If you decline, no measurement cookie is stored. You can change your mind at any time from "Cookies" in the footer.',
     no: 'No',
     yes: 'Yes'
@@ -78,13 +82,14 @@
     '.alt-ck-d{background:none;border:0;padding:0;margin:0 0 0 8px;font:inherit;font-size:13px;color:rgba(255,255,255,.55);cursor:pointer;' +
     'text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px;transition:color .2s ease}' +
     '.alt-ck-d:hover{color:#fff}' +
+    '.alt-ck .alt-ck-l{color:#FFC857;text-decoration:underline;text-decoration-color:rgba(255,200,87,.35);text-underline-offset:3px}' +
     '.alt-ck-b{display:flex;gap:6px;flex:none}' +
     '.alt-ck-btn{font:inherit;font-weight:600;font-size:13px;line-height:1;min-width:88px;padding:11px 18px;border-radius:999px;cursor:pointer;' +
     'border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;transition:background-color .2s ease,border-color .2s ease,color .2s ease}' +
     '.alt-ck-btn:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}' +
     '.alt-ck-yes{background:#FFC857;border-color:#FFC857;color:#1c1d21}' +
     '.alt-ck-yes:hover{background:#ffd47a;border-color:#ffd47a}' +
-    '.alt-ck-btn:focus-visible,.alt-ck-d:focus-visible{outline:2px solid #FFC857;outline-offset:3px}' +
+    '.alt-ck-btn:focus-visible,.alt-ck-d:focus-visible,.alt-ck .alt-ck-l:focus-visible{outline:2px solid #FFC857;outline-offset:3px}' +
     '.alt-ck p.alt-ck-m{margin:0;max-width:600px;max-height:0;overflow:hidden;opacity:0;color:rgba(255,255,255,.6);font-size:12.5px;line-height:1.55;font-weight:400;' +
     'transition:max-height .3s ease,opacity .3s ease,padding .3s ease}' +
     '.alt-ck.is-open p.alt-ck-m{max-height:220px;opacity:1;padding:10px 14px 12px 0}' +
@@ -129,7 +134,14 @@
       '<button type="button" class="alt-ck-d" aria-expanded="false" aria-controls="alt-ck-m"></button></p>' +
       '<div class="alt-ck-b"><button type="button" class="alt-ck-btn alt-ck-no"></button>' +
       '<button type="button" class="alt-ck-btn alt-ck-yes"></button></div></div>';
-    el.querySelector('.alt-ck-m').textContent = T.more;
+    var m = el.querySelector('.alt-ck-m');
+    m.textContent = T.more + ' ';
+    var pl = document.createElement('a');
+    pl.href = T.policyUrl;
+    pl.textContent = T.policy;
+    pl.className = 'alt-ck-l';
+    m.appendChild(pl);
+    m.appendChild(document.createTextNode('.'));
     el.querySelector('.alt-ck-t span').textContent = T.text;
     var d = el.querySelector('.alt-ck-d');
     d.textContent = T.details;
