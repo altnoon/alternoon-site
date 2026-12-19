@@ -149,6 +149,8 @@
 
   var choice = read();
   if (choice === 'yes') loadGTM();
+  /* Analytics can rewrite a cookie in the moment before a "No" reload; clear any left on every visit. */
+  if (choice === 'no') clearCookies();
 
   function ready() {
     document.addEventListener('click', function (e) {
