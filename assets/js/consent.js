@@ -47,6 +47,8 @@
   var loaded = false;
   function loadGTM() {
     if (loaded) return;
+    /* Vercel previews and localhost must not count as visits. */
+    if (!/(^|\.)alternoon\.com$/.test(location.hostname)) return;
     loaded = true;
     gtag('consent', 'update', { analytics_storage: 'granted' });
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
